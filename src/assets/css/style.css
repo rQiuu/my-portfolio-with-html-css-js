@@ -1,0 +1,1041 @@
+/* =========================================================
+   RESET & GLOBAL
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* Skala font global: min 14px, ideal 1vw, max 16px */
+  font-size: clamp(14px, 1vw, 16px);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #cfc7b0;
+  color: #ffffff;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SCROLL PROGRESS BAR
+   ========================================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: clamp(
+    2px,
+    0.4vh,
+    4px
+  ); /* tipis di hp kecil, sedikit tebal di desktop */
+  background: #10aeb9;
+  width: 0%;
+  z-index: 999;
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: clamp(10px, 2vw, 20px); /* padding adaptif */
+  background: rgba(13, 13, 13, 0.3);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.navbar ul {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 30px); /* jarak antar menu adaptif */
+  list-style: none;
+  flex-wrap: wrap; /* biar kalau layar kecil, menu bisa turun ke bawah */
+}
+
+.navbar a {
+  position: relative;
+  padding-bottom: 5px;
+  font-size: clamp(0.85rem, 2vw, 1rem); /* font menu adaptif */
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #10aeb9;
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #fff;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* =========================================================
+   SECTION BASE STYLE
+   ========================================================= */
+.section {
+  padding: clamp(60px, 10vh, 120px) clamp(12px, 4vw, 20px); /* padding adaptif */
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.full-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.section-title {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 4vw, 2.2rem); /* font adaptif */
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: clamp(40px, 8vw, 60px); /* lebar garis adaptif */
+  height: 4px;
+  background: #4fc3f7;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* =========================================================
+   HERO SECTION (SPACE)
+   ========================================================= */
+#hero {
+  position: relative;
+  background: linear-gradient(to bottom, #0b090f 0%, #0b0b14 60%, #071325 100%);
+  overflow: hidden;
+}
+
+#star-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+.hero-content {
+  text-align: center;
+  z-index: 1;
+  position: relative;
+  padding: 0 clamp(10px, 4vw, 40px); /* jaga jarak teks dari tepi */
+}
+
+.big-title {
+  font-size: clamp(2rem, 6vw, 4rem); /* adaptif di semua layar */
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: clamp(1rem, 3vw, 1.4rem); /* adaptif */
+  color: #d1d5db;
+}
+
+/* Blinking Cursor for Typewriter */
+.type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blinkCursor 0.8s steps(1) infinite;
+  color: #4fc3f7;
+  font-weight: bold;
+}
+
+/* =========================================================
+   MOUSE SCROLL INDICATOR (2x LOOP → FADE + DELAY)
+   ========================================================= */
+.mouse-indicator {
+  position: absolute;
+  bottom: clamp(12px, 4vh, 30px); /* adaptif di semua layar */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  width: clamp(18px, 4vw, 26px); /* lebar adaptif */
+  height: clamp(30px, 6vh, 42px); /* tinggi adaptif */
+  border: 2px solid rgba(79, 195, 247, 0.8);
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 6px rgba(79, 195, 247, 0.3);
+  animation: fadeInOut 6.5s ease-in-out infinite;
+}
+
+.mouse-dot {
+  width: clamp(4px, 1vw, 6px);
+  height: clamp(4px, 1vw, 6px);
+  background: #4fc3f7;
+  border-radius: 50%;
+  animation: dotToLine 1.5s ease-in-out infinite;
+}
+
+@keyframes dotToLine {
+  0% {
+    height: clamp(4px, 1vw, 6px);
+    border-radius: 50%;
+    transform: translateY(-10px);
+  }
+  30% {
+    height: clamp(10px, 2vh, 14px);
+    border-radius: 3px;
+    transform: translateY(0);
+  }
+  60% {
+    height: clamp(4px, 1vw, 6px);
+    border-radius: 50%;
+    transform: translateY(10px);
+  }
+  100% {
+    height: clamp(4px, 1vw, 6px);
+    border-radius: 50%;
+    transform: translateY(-10px);
+  }
+}
+
+/* =========================================================
+   ABOUT SECTION WITH RANDOM STARS
+   ========================================================= */
+.about-section {
+  position: relative;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem); /* adaptif */
+  background: linear-gradient(to bottom, #071325 0%, #041529 30%, #031933 100%);
+  overflow: hidden;
+}
+
+/* Background stars canvas */
+#about-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 5vw, 3rem); /* adaptif */
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.about-text {
+  flex: 1 1 500px;
+}
+
+.about-text h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem); /* adaptif */
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: #ffffff;
+}
+
+.divider-line {
+  height: 3px;
+  width: clamp(40px, 8vw, 60px); /* adaptif */
+  background-color: #4fc3f7;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.about-description p {
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem); /* adaptif */
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.highlight {
+  color: #4fc3f7;
+  font-weight: 600;
+}
+
+/* Download CV Button */
+.btn-download-cv {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: clamp(8px, 1.5vw, 10px) clamp(14px, 3vw, 20px);
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  background: #4fc3f7;
+  color: #0d1b2a;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-download-cv:hover {
+  background: #82d8f9;
+  transform: translateY(-2px);
+}
+
+.about-image {
+  flex: 1 1 300px;
+}
+
+.image-wrapper {
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.image-wrapper img {
+  width: 100%;
+  display: block;
+  filter: grayscale(100%);
+  transition: filter 0.6s ease, transform 0.4s ease;
+}
+
+.image-wrapper:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.03);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column-reverse; /* Bikin urutan kebalik → gambar di atas */
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-image {
+    width: 70%;
+    max-width: 240px;
+    margin-bottom: 0rem; /* jarak ke teks */
+  }
+
+  .divider-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-text {
+    width: 100%;
+  }
+
+  .about-text h2 {
+    margin-top: 0;
+  }
+}
+
+/* =========================================================
+   RUNNING TEXT BANNER
+   ========================================================= */
+.running-banner {
+  width: 100%;
+  overflow: hidden;
+  background: #031933;
+  padding: clamp(16px, 4vw, 40px) 0;
+  position: relative;
+}
+
+.running-text {
+  display: flex;
+  animation: scrollText 40s linear infinite;
+  width: max-content;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.text-segment {
+  display: flex;
+}
+
+.text-segment span {
+  /* bentuk & warna tetap — hanya jarak antar kata dibuat adaptif */
+  font-size: 8vw;
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: clamp(12px, 5vw, 40px);
+}
+
+/* Warna elegan untuk langit malam */
+.text-segment span:nth-child(odd) {
+  color: #b0c4de;
+  text-shadow: 0 0 4px rgba(176, 196, 222, 0.5);
+}
+
+.text-segment span:nth-child(even) {
+  color: #dcdcdc;
+  text-shadow: 0 0 4px rgba(220, 220, 220, 0.5);
+}
+
+@keyframes scrollText {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* About: rapatkan padding bawah khusus HP */
+@media (max-width: 600px) {
+  .about-section {
+    /* hanya mengubah padding-vertical agar transisi ke banner lebih dekat */
+    padding-top: clamp(28px, 6vw, 42px);
+    padding-bottom: clamp(16px, 6vw, 28px);
+    padding-left: clamp(1rem, 4vw, 2rem);
+    padding-right: clamp(1rem, 4vw, 2rem);
+  }
+}
+
+/* =========================================================
+   PROJECTS SECTION WITH PNG LAYER SLOTS (FIXED PARALLAX SUPPORT)
+   ========================================================= */
+.projects-parallax {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(40px, 8vh, 80px);
+  padding-bottom: clamp(60px, 10vh, 120px);
+  background: linear-gradient(to bottom, #031933 0%, #050c1a 100%);
+}
+
+.projects-parallax .section-title {
+  position: relative;
+  z-index: 5;
+}
+
+/* Layer umum */
+.parallax-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Layer bintang belakang */
+.layer-back {
+  z-index: 1;
+}
+
+#project-stars {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Layer gunung belakang */
+.layer-mountain-back {
+  z-index: 2;
+  will-change: transform;
+}
+
+/* Layer gunung tengah */
+.layer-middle {
+  z-index: 3;
+  will-change: transform;
+}
+
+/* Layer depan (tetap diam) */
+.layer-front {
+  z-index: 4;
+}
+
+/* Semua gambar layer */
+.layer-mountain-back img,
+.layer-middle img,
+.layer-front img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* Project Cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(16px, 4vw, 24px);
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 5;
+}
+
+.project-card {
+  background: rgba(17, 39, 58, 0.9);
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  min-height: clamp(300px, 60vw, 360px);
+  border: 1px solid rgba(79, 195, 247, 0.15);
+}
+
+.project-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(79, 195, 247, 0.25);
+}
+
+.project-card img {
+  width: 100%;
+  height: clamp(120px, 30vw, 160px);
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.project-card h3 {
+  color: #4fc3f7;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 700;
+  margin: 14px 0 8px;
+  text-shadow: 0 0 4px rgba(79, 195, 247, 0.3);
+}
+
+.project-desc {
+  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.tech-tags span {
+  background: rgba(79, 195, 247, 0.1);
+  color: #4fc3f7;
+  padding: 4px 10px;
+  font-size: clamp(0.7rem, 2vw, 0.75rem);
+  border-radius: 4px;
+  border: 1px solid rgba(79, 195, 247, 0.2);
+}
+
+/* Project Links - Coming Soon Style */
+.project-links .coming-soon {
+  font-weight: 600;
+  color: #aaa;
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.project-links a {
+  font-weight: 600;
+  color: #4fc3f7;
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  transition: color 0.2s ease;
+}
+
+.project-links a:hover {
+  color: #82d8f9;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   SKILLS SECTION (SPLIT PANEL + CANVAS SKILLS)
+   ========================================================= */
+.skills-section {
+  background-color: #0d1b2a;
+  padding: clamp(40px, 8vw, 80px) clamp(16px, 5vw, 40px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* NEW: for absolute panels */
+  overflow: hidden; /* NEW: prevent overflow when panels animate */
+}
+
+.skills-container {
+  max-width: 900px;
+  text-align: center;
+  position: relative;
+  z-index: 2; /* above panels */
+  transition: opacity 0.5s ease;
+}
+
+.skills-intro {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1rem, 3vw, 2rem); /* adaptif: min 1rem, max 2rem */
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: clamp(1.4, 4vw, 1.9); /* adaptif juga */
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.skills-contact-text {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1rem, 3vw, 2rem); /* adaptif: min 1rem, max 2rem */
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: clamp(1.4, 4vw, 1.9);
+  text-align: center;
+}
+
+.skills-intro span,
+.skills-contact-text span {
+  display: inline-block;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.skills-intro span:hover,
+.skills-contact-text span:hover {
+  color: #4fc3f7;
+}
+
+.skills-intro .highlight-idea {
+  font-weight: 700;
+  color: #4fc3f7;
+}
+
+.highlight-contact {
+  color: #4fc3f7;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.highlight-contact:hover {
+  color: #82d8f9;
+  border-color: #82d8f9;
+}
+
+/* NEW: Button style */
+.skills-btn-wrapper {
+  margin-top: 2rem;
+}
+
+.btn-show-skills {
+  background: #4fc3f7;
+  color: #0d1b2a;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-show-skills:hover {
+  background: #82d8f9;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   SPLIT PANEL ANIMATION (OPEN WITH GAP & BACKGROUND COLOR)
+   ========================================================= */
+.skills-split {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease;
+  background-color: #cfc7b0; /* NEW: warna area terbuka */
+}
+
+.skills-section.open .skills-split {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.skills-panel {
+  flex: 1;
+  background-color: #0d1b2a;
+  transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 1;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Default posisi panel tertutup */
+.skills-panel-left {
+  transform: translateX(0);
+}
+
+.skills-panel-right {
+  transform: translateX(0);
+}
+
+/* Saat open: panel bergerak tapi sisakan gap 15% di tiap sisi */
+.skills-section.open .skills-panel-left {
+  transform: translateX(-90%);
+}
+
+.skills-section.open .skills-panel-right {
+  transform: translateX(90%);
+}
+
+/* Bayangan tepi */
+.skills-panel-left::after,
+.skills-panel-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.skills-section.open .skills-panel-left::after,
+.skills-section.open .skills-panel-right::after {
+  opacity: 1;
+}
+
+.skills-panel-left::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.4), transparent);
+}
+
+.skills-panel-right::after {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.4), transparent);
+}
+
+/* =========================================================
+   CANVAS SKILLS AREA
+   ========================================================= */
+#skills-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* behind panels but visible in middle gap */
+  display: none; /* hidden until open */
+}
+
+.skills-section.open #skills-canvas {
+  display: block;
+}
+
+/* =========================================================
+   STATE CONTROL
+   ========================================================= */
+/* Hide container text when open */
+.skills-section.open .skills-container {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Full-screen mode when triggered */
+.skills-section.full-screen-mode {
+  height: 100vh;
+  padding: 0;
+}
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================= */
+@media (max-width: 768px) {
+  /* Panel bergeser lebih sedikit agar gap tengah lebih besar di HP */
+  .skills-section.open .skills-panel-left {
+    transform: translateX(-80%);
+  }
+  .skills-section.open .skills-panel-right {
+    transform: translateX(80%);
+  }
+
+  /* Kurangi lebar bayangan agar tidak menutupi gap kecil */
+  .skills-panel-left::after,
+  .skills-panel-right::after {
+    width: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Panel bergeser sedikit saja agar gap tetap terlihat tapi konten muat */
+  .skills-section.open .skills-panel-left {
+    transform: translateX(-70%);
+  }
+  .skills-section.open .skills-panel-right {
+    transform: translateX(70%);
+  }
+
+  /* Bayangan lebih tipis di layar kecil */
+  .skills-panel-left::after,
+  .skills-panel-right::after {
+    width: 18px;
+  }
+}
+
+/* =========================================================
+   CONTACT SECTION (WITH FOOTER, 2 COLUMN & LAMP HOVER EFFECT)
+   ========================================================= */
+.contact-section {
+  background-color: #0d1b2a;
+  padding: 40px 80px 30px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* isi penuh layar */
+  transition: all 0.4s ease;
+}
+
+.contact-container {
+  flex: 1; /* isi sisa ruang di atas footer */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-left {
+  flex: 1 1 500px;
+}
+
+.contact-right {
+  flex: 1 1 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Lamp Wrapper (responsif & tidak memotong saat zoom) */
+.lamp-wrapper {
+  position: relative;
+  width: min(80%, 580px); /* fleksibel, tapi max 360px */
+  aspect-ratio: 1 / 1; /* rasio tetap */
+  overflow: visible;
+}
+
+/* Semua lamp image bertumpuk ukuran identik */
+.lamp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* proporsional */
+  transform-origin: center center;
+  transition: opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Lampu hitam putih (default terlihat) */
+.lamp.bw {
+  z-index: 1;
+  opacity: 1;
+}
+
+/* Lampu berwarna (default tersembunyi) */
+.lamp.color {
+  z-index: 2;
+  opacity: 0;
+  transform: scale(1);
+}
+
+/* Hover effect: tetap ada, tapi parallax di JS */
+.lamp-wrapper:hover .lamp.color {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.lamp-wrapper:hover .lamp.bw {
+  opacity: 0;
+}
+
+/* Form Style */
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 30px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(79, 195, 247, 0.2);
+  border-radius: 8px;
+  background: rgba(17, 39, 58, 0.9);
+  color: #ffffff;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #4fc3f7;
+  box-shadow: 0 0 6px rgba(79, 195, 247, 0.3);
+  outline: none;
+}
+
+.btn-submit {
+  background: #4fc3f7;
+  color: #0d1b2a;
+  border: none;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: #82d8f9;
+  transform: translateY(-2px);
+}
+
+/* Scroll Effect Class */
+.contact-section.scrolled-end {
+  transform: scale(0.92);
+  background-color: #050c1a;
+  border-radius: 20px;
+}
+
+/* Footer Row in Contact Section */
+.contact-footer {
+  margin-top: auto; /* dorong footer ke bawah */
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.contact-footer .social-media {
+  display: flex;
+  align-items: center;
+  background: #cfc7b0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.contact-footer .social-media a img {
+  width: 32px;
+  height: 36px;
+  margin-right: 8px;
+  transition: transform 0.3s ease;
+}
+
+.contact-footer .social-media a img:hover {
+  transform: scale(1.1);
+}
+
+.contact-footer .copyright {
+  font-size: 1rem;
+  color: #cfc7b0;
+  text-align: center;
+  flex: 1; /* ambil ruang tengah */
+}
+
+.contact-footer .made-by {
+  font-size: 1rem;
+  color: #cfc7b0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .contact-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .contact-footer .copyright {
+    flex: unset;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .contact-section .lamp img {
+    max-width: 200px; /* lebih kecil agar proporsional di HP */
+    margin: 0 auto 20px auto; /* tengah + jarak bawah */
+  }
+
+  .contact-section .contact-form {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   CUSTOM CURSOR FOR LAMP HOVER
+   ========================================================= */
+.lamp-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(207, 199, 176, 0.8);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  opacity: 0; /* Default tersembunyi */
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
