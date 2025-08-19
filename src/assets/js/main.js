@@ -712,70 +712,49 @@ function animateCircles() {
     draggingCircle = null;
   });
 
-  // Touch events + Swipe gesture (untuk HP/Tablet)
-  let touchStartY = null;
+// Touch events + Swipe gesture (untuk HP/Tablet)
+let touchStartY = null;
 
-  skillsCanvas.addEventListener("touchstart", (e) => {
-    const rect = skillsCanvas.getBoundingClientRect();
-    const touch = e.touches[0];
-    mouse.x = touch.clientX - rect.left;
-    mouse.y = touch.clientY - rect.top;
+skillsCanvas.addEventListener("touchstart", (e) => {
+  const rect = skillsCanvas.getBoundingClientRect();
+  const touch = e.touches[0];
+  mouse.x = touch.clientX - rect.left;
+  mouse.y = touch.clientY - rect.top;
 
-    draggingCircle = circles.find(
-      (c) => Math.hypot(mouse.x - c.x, mouse.y - c.y) < c.r
-    );
+  // cek apakah kena lingkaran
+  draggingCircle = circles.find(
+    (c) => Math.hypot(mouse.x - c.x, mouse.y - c.y) < c.r
+  ) || null;
 
-    touchStartY = touch.clientY; // simpan posisi awal swipe
-  });
+  touchStartY = touch.clientY; // simpan posisi awal swipe
+});
 
-  skillsCanvas.addEventListener("touchmove", (e) => {
-    const rect = skillsCanvas.getBoundingClientRect();
-    const touch = e.touches[0];
-    mouse.x = touch.clientX - rect.left;
-    mouse.y = touch.clientY - rect.top;
+skillsCanvas.addEventListener("touchmove", (e) => {
+  const rect = skillsCanvas.getBoundingClientRect();
+  const touch = e.touches[0];
+  mouse.x = touch.clientX - rect.left;
+  mouse.y = touch.clientY - rect.top;
 
-    // swipe gesture deteksi
-    if (!draggingCircle && touchStartY !== null) {
-      const diffY = touch.clientY - touchStartY;
-      if (diffY > 80) {
-        // geser ke bawah lebih dari 80px
-        closeSkills(); // tutup panel
-        unlockScroll(); // buka scroll body
-        touchStartY = null;
-      }
+  // swipe gesture deteksi (swipe ke ATAS)
+  if (!draggingCircle && touchStartY !== null) {
+    const diffY = touch.clientY - touchStartY;
+    if (diffY < -60) { // geser ke atas lebih dari 60px
+      closeSkills();   // tutup panel
+      unlockScroll();  // buka scroll body
+      window.removeEventListener("wheel", handleWheelScroll);
+      touchStartY = null;
     }
+  }
 
-    e.preventDefault(); // cegah scroll halaman saat drag/swipe
-  });
+  if (draggingCircle) {
+    e.preventDefault(); // cegah scroll halaman saat drag bubble
+  }
+});
 
-  skillsCanvas.addEventListener("touchend", () => {
-    draggingCircle = null;
-    touchStartY = null;
-  });
-
-  // Touch events (untuk HP/Tablet)
-  skillsCanvas.addEventListener("touchstart", (e) => {
-    const rect = skillsCanvas.getBoundingClientRect();
-    const touch = e.touches[0];
-    mouse.x = touch.clientX - rect.left;
-    mouse.y = touch.clientY - rect.top;
-
-    draggingCircle = circles.find(
-      (c) => Math.hypot(mouse.x - c.x, mouse.y - c.y) < c.r
-    );
-  });
-
-  skillsCanvas.addEventListener("touchmove", (e) => {
-    const rect = skillsCanvas.getBoundingClientRect();
-    const touch = e.touches[0];
-    mouse.x = touch.clientX - rect.left;
-    mouse.y = touch.clientY - rect.top;
-    e.preventDefault(); // cegah scroll layar saat drag
-  });
-
-  skillsCanvas.addEventListener("touchend", () => {
-    draggingCircle = null;
-  });
+skillsCanvas.addEventListener("touchend", () => {
+  draggingCircle = null;
+  touchStartY = null;
+});
 
   // Open skills
   function openSkills() {
