@@ -546,7 +546,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { name: "Figma", level: 90 },
     { name: "HTML", level: 90 },
     { name: "CSS", level: 80 },
-    { name: "JavaScript", level: 80 },
+    { name: "JavaScript", level: 70 },
     { name: "Python", level: 85 },
     { name: "Git", level: 80 },
     { name: "Canva", level: 95 },
