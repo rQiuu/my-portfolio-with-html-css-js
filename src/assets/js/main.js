@@ -544,15 +544,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // Data skill dengan level
   const skillData = [
     { name: "Figma", level: 90 },
-    { name: "HTML", level: 95 },
-    { name: "CSS", level: 90 },
+    { name: "HTML", level: 90 },
+    { name: "CSS", level: 80 },
     { name: "JavaScript", level: 80 },
-    { name: "React", level: 60 },
     { name: "Python", level: 85 },
     { name: "Git", level: 80 },
     { name: "Canva", level: 95 },
-    { name: "Responsive", level: 80 },
-    { name: "Wireframing", level: 90 },
+    { name: "Responsive", level: 70 },
     { name: "Kotlin", level: 80 },
     { name: "Jetpack Compose", level: 70 },
     { name: "MYSQL ", level: 70 },
